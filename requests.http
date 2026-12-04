@@ -1,0 +1,20 @@
+### Create an account
+POST http://localhost:8080/api/accounts
+Content-Type: application/json
+
+{ "ownerName": "Juan Dela Cruz", "initialDeposit": 1000.00 }
+
+### Get account 1
+GET http://localhost:8080/api/accounts/1
+
+### List accounts
+GET http://localhost:8080/api/accounts?page=0&size=10
+
+### Account that doesn't exist (expect 404)
+GET http://localhost:8080/api/accounts/9999
+
+### Invalid input (expect 400 with field errors)
+POST http://localhost:8080/api/accounts
+Content-Type: application/json
+
+{ "ownerName": "", "initialDeposit": -5 }
